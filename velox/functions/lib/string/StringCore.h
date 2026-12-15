@@ -185,6 +185,17 @@ FOLLY_ALWAYS_INLINE size_t upperOrTitleUnicode(
   return outputIdx;
 }
 
+/// Kept so existing callers keep compiling. Use
+/// upperOrTitleUnicode<CaseMapping::kSimple> instead.
+FOLLY_ALWAYS_INLINE size_t upperUnicode(
+    char* output,
+    size_t outputLength,
+    const char* input,
+    size_t inputLength) {
+  return upperOrTitleUnicode<CaseMapping::kSimple>(
+      output, outputLength, input, inputLength);
+}
+
 /// Perform lower for utf8 string input, output should be pre-allocated and
 /// large enough for the results outputLength refers to the number of bytes
 /// available in the output buffer, and inputLength is the number of bytes in
