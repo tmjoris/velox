@@ -809,7 +809,7 @@ template <
     bool isAscii,
     bool turkishCasing,
     bool greekFinalSigma,
-    bool fullCaseMapping,
+    bool fullCaseMapping = false,
     typename TOutString,
     typename TInString>
 FOLLY_ALWAYS_INLINE bool initcap(TOutString& output, const TInString& input) {

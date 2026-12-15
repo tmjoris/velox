@@ -1318,8 +1318,7 @@ TEST_F(StringImplTest, initcapUnicodePresto) {
         /*strictSpace=*/false,
         /*isAscii=*/false,
         /*turkishCasing=*/false,
-        /*greekFinalSigma=*/false,
-        /*fullCaseMapping=*/false>(output, input);
+        /*greekFinalSigma=*/false>(output, input);
     ASSERT_EQ(output, expected);
   }
 }
@@ -1331,8 +1330,7 @@ TEST_F(StringImplTest, initcapAsciiPresto) {
         /*strictSpace=*/false,
         /*isAscii=*/true,
         /*turkishCasing=*/false,
-        /*greekFinalSigma=*/false,
-        /*fullCaseMapping=*/false>(output, input);
+        /*greekFinalSigma=*/false>(output, input);
     ASSERT_EQ(output, expected);
   }
 }
