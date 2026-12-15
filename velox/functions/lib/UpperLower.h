@@ -35,7 +35,7 @@ template <
     bool isLower,
     bool turkishCasing,
     bool greekFinalSigma,
-    bool fullCaseMapping>
+    bool fullCaseMapping = false>
 class UpperLowerTemplateFunction : public exec::VectorFunction {
  private:
   // String encoding wrappable function.
