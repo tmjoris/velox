@@ -166,23 +166,34 @@ constexpr bool inFullCaseMappingClusters(int32_t codePoint) {
       (codePoint >= 0xFB00 && codePoint <= 0xFB17);
 }
 
+// The two checks below use plain loops rather than std::all_of and
+// std::is_sorted, because some debug builds of libstdc++ wrap the predicate in
+// a check that can't run at compile time.
+constexpr bool allFullCaseMappingsInClusters() {
+  for (size_t i = 0; i < kFullCaseMappings.size(); ++i) {
+    if (!inFullCaseMappingClusters(kFullCaseMappings[i].codePoint)) {
+      return false;
+    }
+  }
+  return true;
+}
+
+constexpr bool fullCaseMappingsSorted() {
+  for (size_t i = 1; i < kFullCaseMappings.size(); ++i) {
+    if (kFullCaseMappings[i - 1].codePoint >= kFullCaseMappings[i].codePoint) {
+      return false;
+    }
+  }
+  return true;
+}
+
 static_assert(
-    std::all_of(
-        kFullCaseMappings.begin(),
-        kFullCaseMappings.end(),
-        [](const auto& entry) {
-          return inFullCaseMappingClusters(entry.codePoint);
-        }),
+    allFullCaseMappingsInClusters(),
     "every kFullCaseMappings entry must be in inFullCaseMappingClusters");
 
 static_assert(
-    std::is_sorted(
-        kFullCaseMappings.begin(),
-        kFullCaseMappings.end(),
-        [](const auto& left, const auto& right) {
-          return left.codePoint < right.codePoint;
-        }),
-    "kFullCaseMappings must be sorted by code point");
+    fullCaseMappingsSorted(),
+    "kFullCaseMappings must be sorted by code point, with no duplicates");
 
 /// Returns the full case mapping of `codePoint`, or nullptr if the one-to-one
 /// mapping is already correct.
