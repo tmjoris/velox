@@ -41,6 +41,10 @@ struct FullCaseMapping {
   int32_t codePoint;
   std::array<int32_t, 3> upper;
   std::array<int32_t, 3> title;
+
+  constexpr bool operator<(const FullCaseMapping& other) const {
+    return codePoint < other.codePoint;
+  }
 };
 
 /// Code points whose Unicode full uppercase or titlecase mapping has more than
@@ -176,12 +180,7 @@ static_assert(
     "every kFullCaseMappings entry must be in inFullCaseMappingClusters");
 
 static_assert(
-    std::is_sorted(
-        kFullCaseMappings.begin(),
-        kFullCaseMappings.end(),
-        [](const auto& left, const auto& right) {
-          return left.codePoint < right.codePoint;
-        }),
+    std::is_sorted(kFullCaseMappings.begin(), kFullCaseMappings.end()),
     "kFullCaseMappings must be sorted by code point");
 
 /// Returns the full case mapping of `codePoint`, or nullptr if the one-to-one
